@@ -8,8 +8,8 @@
     body {
       margin: 0;
       font-family: Arial, sans-serif;
-      background: linear-gradient(135deg, #6a11cb, #2575fc);
-      background-attachment: fixed; /* gradient stays fixed to viewport */
+      background: linear-gradient(135deg,  #9900ff, rgb(0, 157, 255));
+      background-attachment: fixed;
       min-height: 100vh;
       display: flex;
       flex-direction: column;
@@ -20,24 +20,24 @@
       font-size: 16px;
       line-height: 1.6;
     }
-
     h1 {
       margin-bottom: 20px;
       font-size: 1.8em;
       text-align: center;
     }
-
     details {
       background: rgba(255, 255, 255, 0.15);
-      border-radius: 8px;
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      border-radius: 12px;
       margin: 12px 0;
       width: 100%;
       max-width: 700px;
       overflow: hidden;
-      box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+      box-shadow: 0 4px 12px rgba(0,0,0,0.25);
       transition: all 0.3s ease;
     }
-
     summary {
       cursor: pointer;
       padding: 14px 18px;
@@ -48,31 +48,109 @@
       list-style: none;
       color: #fff;
       font-size: 1em;
+      position: relative;
+      overflow: hidden;
+      transform: translateY(0);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
     }
-
+    summary:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 6px 16px rgba(0,0,0,0.3);
+    }
     summary::-webkit-details-marker,
     summary::marker {
       display: none;
     }
-
     summary::after {
       content: "▼";
       font-size: 0.9em;
       transition: transform 0.3s ease;
     }
-
     details[open] summary::after {
       transform: rotate(-180deg);
     }
-
-    details p, details ul {
+    details p, details > ul {
       padding: 12px 18px;
-      background: rgba(255, 255, 255, 0.1);
+      background: rgba(255, 255, 255, 0.08);
       margin: 0;
-      color: #f0f0f0;
+      color: #f9f9f9;
       font-size: 0.95em;
     }
+    
+    .timestamp {
+      font-size: 0.8em;
+      opacity: 0.8;
+      margin-left: 10px;
+      font-weight: normal;
+      padding: 2px 6px;
+      border-radius: 4px;
+    }
+    
+    .timestamp.future {
+      background-color: rgba(255, 0, 0, 0.5);
+    }
+    
+    .latest-badge {
+      background: linear-gradient(135deg, #00c851, #00ff00);
+      color: white;
+      font-size: 0.7em;
+      font-weight: bold;
+      padding: 3px 8px;
+      border-radius: 12px;
+      margin-left: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+    }
+    
+    .ripple {
+      position: absolute;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.6);
+      transform: scale(0);
+      animation: ripple-animation 0.6s ease-out;
+      pointer-events: none;
+    }
+    
+    @keyframes ripple-animation {
+      to {
+        transform: scale(4);
+        opacity: 0;
+      }
+    }
+    
+    .version-divider {
+      position: relative;
+      text-align: center;
+      margin: 20px auto;
+      color: rgba(255, 255, 255, 0.8);
+      font-weight: bold;
+      font-size: 1.2em;
+      letter-spacing: 2px;
+      padding: 10px 0;
+      width: 100%;
+      max-width: 700px;
+    }
 
+    .version-divider::before,
+    .version-divider::after {
+      content: '';
+      position: absolute;
+      top: 50%;
+      height: 5px;
+      width: calc(50% - 100px);
+      background: linear-gradient(to right, rgba(255, 255, 255, 0.8), transparent);
+    }
+
+    .version-divider::before {
+      left: 0;
+    }
+
+    .version-divider::after {
+      right: 0;
+      background: linear-gradient(to left, rgba(255, 255, 255, 0.8), transparent);
+    }
+    
     @media (min-width: 1024px) {
       body {
         font-size: 20px;
@@ -85,32 +163,46 @@
         font-size: 1.4em;
         padding: 20px 24px;
       }
-      details p, details ul {
+      details p, details > ul {
         font-size: 1.2em;
         padding: 18px 24px;
+      }
+      .timestamp {
+        font-size: 0.7em;
+      }
+      .latest-badge {
+        font-size: 0.6em;
+      }
+      .version-divider {
+        font-size: 1.5em;
+        margin: 30px auto;
       }
     }
   </style>
 </head>
 <body>
   <h1>The Button Obby Update log</h1>
+  <p>Note: This log is a work in progress and may not reflect the final version of the game.</p>
 
-  <details>
-    <summary>0.1,3 — coming soon</summary>
-    <p>Coming soon</p>
+  <details data-date="noone">
+    <summary>0.1,3 — coming soon<span class="timestamp"></span></summary>
+    <p>COMING SOON</p>
+    <ul>
+      <li>I have a plan to instantly make the part of the first level obby</li>
+    </ul>
   </details>
 
-  <details>
-    <summary>0.1,2 [alpha] — 8 feb 2025</summary>
+
+  <details data-date="2025-02-08-14:30:00" newest="yes">
+    <summary>0.1,2 [alpha] — 8 feb 2025<span class="timestamp"></span></summary>
     <ul>
       <li>Delete 2 sign</li>
       <li>Added a mouse lock with notification</li>
       <li>A warp pad to teleport to tutorial</li>
     </ul>
   </details>
-
-  <details>
-    <summary>0.1,1 [alpha] — 27 dec 2024</summary>
+  <details data-date="2024-12-27-10:15:30">
+    <summary>0.1,1 [alpha] — 27 dec 2024<span class="timestamp"></span></summary>
     <ul>
       <li>A billboard gui text over Button Obby Sign</li>
       <li>A music will play in section 1 region</li>
@@ -121,12 +213,10 @@
       In 0.1,1 version, there a message or gui that tell you the localization is broken and/or the text is not true translated, but it doesn't show the gui when the player join the game. I want to make sure everyone can feel comfortable when playing game. (Only English AND Indonesian with localization is true translated)
     </p>
   </details>
-
-  <details>
-    <summary>0.1 — 24 nov 2024</summary>
+  <details data-date="2024-11-24-09:00:00">
+    <summary>0.1 — 24 nov 2024<span class="timestamp"></span></summary>
     <ul>
       <li>First release</li>
-      <li>Create the thread</li>
       <li>More updates about Button Obby in Obby Creator</li>
       <li>Added:
         <ul>
@@ -137,5 +227,162 @@
       </li>
     </ul>
   </details>
+
+  <div class="version-divider">V 0.1</div>
+
+  <details data-date="2024-11-16-09:00:00">
+    <summary>Initial Create<span class="timestamp"></span></summary>
+    <p>First time creating a game in roblox</p>
+  </details>
+
+  <script>
+    function parseLocalDate(dateString) {
+      if (dateString === "noone") {
+        return null;
+      }
+      
+      if (dateString.includes('-') && dateString.split('-').length > 3) {
+        const parts = dateString.split('-');
+        const year = parseInt(parts[0]);
+        const month = parseInt(parts[1]) - 1;
+        const day = parseInt(parts[2]);
+        const timeParts = parts.slice(3).join(':').split(':');
+        const hour = parseInt(timeParts[0]);
+        const minute = parseInt(timeParts[1]);
+        const second = parseInt(timeParts[2]);
+        
+        return new Date(year, month, day, hour, minute, second);
+      } else {
+        const date = new Date(dateString);
+        return new Date(date.getFullYear(), date.getMonth(), date.getDate(), date.getHours(), date.getMinutes(), date.getSeconds());
+      }
+    }
+    
+    function getTimeAgo(dateString) {
+      if (dateString === "noone") {
+        return { text: "Coming Soon", isFuture: true };
+      }
+      
+      const date = parseLocalDate(dateString);
+      const now = new Date();
+      const diffInSeconds = Math.floor((now - date) / 1000);
+      
+      if (diffInSeconds < 0) {
+        const absDiffInSeconds = Math.abs(diffInSeconds);
+        
+        if (absDiffInSeconds < 60) {
+          return { text: `in ${absDiffInSeconds} second${absDiffInSeconds !== 1 ? 's' : ''}`, isFuture: true };
+        }
+        
+        const diffInMinutes = Math.floor(absDiffInSeconds / 60);
+        if (diffInMinutes < 60) {
+          return { text: `in ${diffInMinutes} minute${diffInMinutes !== 1 ? 's' : ''}`, isFuture: true };
+        }
+        
+        const diffInHours = Math.floor(diffInMinutes / 60);
+        if (diffInHours < 24) {
+          return { text: `in ${diffInHours} hour${diffInHours !== 1 ? 's' : ''}`, isFuture: true };
+        }
+        
+        const diffInDays = Math.floor(diffInHours / 24);
+        if (diffInDays < 30) {
+          return { text: `in ${diffInDays} day${diffInDays !== 1 ? 's' : ''}`, isFuture: true };
+        }
+        
+        const diffInMonths = Math.floor(diffInDays / 30);
+        if (diffInMonths < 12) {
+          return { text: `in ${diffInMonths} month${diffInMonths !== 1 ? 's' : ''}`, isFuture: true };
+        }
+        
+        const diffInYears = Math.floor(diffInMonths / 12);
+        return { text: `in ${diffInYears} year${diffInYears !== 1 ? 's' : ''}`, isFuture: true };
+      }
+      
+      if (diffInSeconds < 60) {
+        return { text: `${diffInSeconds} second${diffInSeconds !== 1 ? 's' : ''} ago`, isFuture: false };
+      }
+      
+      const diffInMinutes = Math.floor(diffInSeconds / 60);
+      if (diffInMinutes < 60) {
+        return { text: `${diffInMinutes} minute${diffInMinutes !== 1 ? 's' : ''} ago`, isFuture: false };
+      }
+      
+      const diffInHours = Math.floor(diffInMinutes / 60);
+      if (diffInHours < 24) {
+        return { text: `${diffInHours} hour${diffInHours !== 1 ? 's' : ''} ago`, isFuture: false };
+      }
+      
+      const diffInDays = Math.floor(diffInHours / 24);
+      if (diffInDays < 30) {
+        return { text: `${diffInDays} day${diffInDays !== 1 ? 's' : ''} ago`, isFuture: false };
+      }
+      
+      const diffInMonths = Math.floor(diffInDays / 30);
+      if (diffInMonths < 12) {
+        return { text: `${diffInMonths} month${diffInMonths !== 1 ? 's' : ''} ago`, isFuture: false };
+      }
+      
+      const diffInYears = Math.floor(diffInMonths / 12);
+      return { text: `${diffInYears} year${diffInYears !== 1 ? 's' : ''} ago`, isFuture: false };
+    }
+    
+    function updateTimestamps() {
+      document.querySelectorAll('details[data-date]').forEach(detail => {
+        const dateString = detail.getAttribute('data-date');
+        const timestampElement = detail.querySelector('.timestamp');
+        
+        if (timestampElement) {
+          const result = getTimeAgo(dateString);
+          timestampElement.textContent = result.text;
+          
+          if (result.isFuture) {
+            timestampElement.classList.add('future');
+          } else {
+            timestampElement.classList.remove('future');
+          }
+        }
+        
+
+        const summary = detail.querySelector('summary');
+        const existingBadge = summary.querySelector('.latest-badge');
+        
+        if (detail.getAttribute('newest') === 'yes') {
+          if (!existingBadge) {
+            const badge = document.createElement('span');
+            badge.classList.add('latest-badge');
+            badge.textContent = 'Latest';
+            summary.appendChild(badge);
+          }
+        } else if (existingBadge) {
+          existingBadge.remove();
+        }
+      });
+    }
+    
+    updateTimestamps();
+    setInterval(updateTimestamps, 1000);
+    
+    document.querySelectorAll('summary').forEach(summary => {
+      summary.addEventListener('click', function(e) {
+        const ripple = document.createElement('span');
+        ripple.classList.add('ripple');
+        
+        const rect = this.getBoundingClientRect();
+        const size = Math.max(rect.width, rect.height);
+        const x = e.clientX - rect.left - size / 2;
+        const y = e.clientY - rect.top - size / 2;
+        
+        ripple.style.width = ripple.style.height = size + 'px';
+        ripple.style.left = x + 'px';
+        ripple.style.top = y + 'px';
+        
+        this.appendChild(ripple);
+        
+        setTimeout(() => {
+          ripple.remove();
+        }, 600);
+      });
+    });
+  </script>
 </body>
 </html>
